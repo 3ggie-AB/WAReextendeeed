@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WhatsappReextended",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "WhatsappReextended - Studio & Sticker Manager WhatsApp Web dengan fitur Crop, Custom Pack, dan pengiriman stiker asli.",
   "icons": {
     "16": "icons/icon16.png",
@@ -10,7 +10,11 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "WhatsappReextended"
+    "default_title": "WhatsappReextended",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
   },
   "permissions": [
     "storage",
@@ -21,15 +25,26 @@
   ],
   "content_scripts": [
     {
-      "matches": ["https://web.whatsapp.com/*"],
-      "js": ["wppconnect-wa.js", "page_bridge.js"],
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "wppconnect-wa.js",
+        "page_bridge.js"
+      ],
       "world": "MAIN",
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://web.whatsapp.com/*"],
-      "css": ["content.css"],
-      "js": ["content.js"],
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -41,7 +56,9 @@
         "wppconnect-wa.js",
         "page_bridge.js"
       ],
-      "matches": ["https://web.whatsapp.com/*"]
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ]
     }
   ]
 }

@@ -1,4 +1,84 @@
-/* Druppy - WhatsApp Web Sticker Manager Styles */
+/* =========================================================================
+   TEMA WARNA (variabel). Default: Biru. Diatur lewat atribut di <html>:
+   data-druppy-theme="blue|whatsapp|orange", data-druppy-mode="dark|light"
+   (mode hanya dipakai tema WhatsApp, mengikuti mode gelap/terang WhatsApp Web)
+   ========================================================================= */
+:root {
+  --druppy-accent: #2f8cff;
+  --druppy-accent-rgb: 47, 140, 255;
+  --druppy-accent-light: #60a5fa;
+  --druppy-accent-strong: #1d6fe0;
+  --druppy-bg-deep: #0b141a;
+  --druppy-bg: #111b21;
+  --druppy-surface: #182229;
+  --druppy-surface-2: #202c33;
+  --druppy-surface-3: #233138;
+  --druppy-border: #222e35;
+  --druppy-border-2: #2a3942;
+  --druppy-border-3: #374248;
+  --druppy-text: #e9edef;
+  --druppy-text-2: #aebac1;
+  --druppy-muted: #8696a0;
+}
+
+/* WhatsApp Gelap / Terang: palet asli WhatsApp Web (desain WDS 2026).
+   "WhatsApp Sistem" mengisi variabel yang sama langsung dari WhatsApp Web lewat JS. */
+:root[data-druppy-theme="wa-dark"],
+:root[data-druppy-theme="wa-system"] {
+  --druppy-accent: #21c063;
+  --druppy-accent-rgb: 33, 192, 99;
+  --druppy-accent-light: #25d366;
+  --druppy-accent-strong: #1daa61;
+  --druppy-bg-deep: #161717;
+  --druppy-bg: #161717;
+  --druppy-surface: #1d1f1f;
+  --druppy-surface-2: #242626;
+  --druppy-surface-3: #242626;
+  --druppy-border: rgba(250, 250, 250, 0.10);
+  --druppy-border-2: rgba(250, 250, 250, 0.15);
+  --druppy-border-3: rgba(250, 250, 250, 0.22);
+  --druppy-text: #fafafa;
+  --druppy-text-2: rgba(250, 250, 250, 0.82);
+  --druppy-muted: rgba(255, 255, 255, 0.6);
+}
+
+:root[data-druppy-theme="wa-light"],
+:root[data-druppy-theme="wa-system"][data-druppy-mode="light"] {
+  --druppy-accent: #1daa61;
+  --druppy-accent-rgb: 29, 170, 97;
+  --druppy-accent-light: #25d366;
+  --druppy-accent-strong: #1b8755;
+  --druppy-bg-deep: #ffffff;
+  --druppy-bg: #ffffff;
+  --druppy-surface: #f7f5f3;
+  --druppy-surface-2: #ffffff;
+  --druppy-surface-3: #ffffff;
+  --druppy-border: rgba(10, 10, 10, 0.10);
+  --druppy-border-2: rgba(10, 10, 10, 0.15);
+  --druppy-border-3: rgba(10, 10, 10, 0.22);
+  --druppy-text: #0a0a0a;
+  --druppy-text-2: rgba(10, 10, 10, 0.82);
+  --druppy-muted: rgba(0, 0, 0, 0.6);
+}
+
+/* Glassmorphism Putih: permukaan putih tembus pandang + blur, aksen biru logo */
+:root[data-druppy-theme="glass"] {
+  --druppy-accent: #2f8cff;
+  --druppy-accent-rgb: 47, 140, 255;
+  --druppy-accent-light: #60a5fa;
+  --druppy-accent-strong: #1d6fe0;
+  --druppy-bg-deep: rgba(255, 255, 255, 0.66);
+  --druppy-bg: rgba(255, 255, 255, 0.74);
+  --druppy-surface: rgba(255, 255, 255, 0.60);
+  --druppy-surface-2: rgba(255, 255, 255, 0.80);
+  --druppy-surface-3: rgba(255, 255, 255, 0.88);
+  --druppy-border: rgba(255, 255, 255, 0.70);
+  --druppy-border-2: rgba(15, 23, 42, 0.12);
+  --druppy-border-3: rgba(15, 23, 42, 0.18);
+  --druppy-text: #0f172a;
+  --druppy-text-2: #334155;
+  --druppy-muted: #64748b;
+}
 
 /* ==========================================================================
    1. CHAT FOOTER BUTTON & ANTI-STACKING FIX
@@ -27,14 +107,15 @@ footer div[role="row"] {
   max-height: 34px !important;
   border-radius: 50% !important;
   cursor: pointer !important;
-  color: #8696a0 !important;
+  color: var(--druppy-muted) !important;
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
-  margin: 0 3px !important;
+  /* Rata bawah seperti tombol WA (40px): tetap sejajar saat pesan multi-baris */
+  margin: 0 3px 3px !important;
   flex-shrink: 0 !important;
-  vertical-align: middle !important;
-  align-self: center !important;
+  vertical-align: bottom !important;
+  align-self: flex-end !important;
   position: static !important;
   transition: all 0.18s ease !important;
   user-select: none !important;
@@ -83,14 +164,14 @@ footer div[role="row"] {
 }
 
 .druppy-footer-btn:hover {
-  background-color: rgba(249, 115, 22, 0.16) !important;
-  color: #f97316 !important;
+  background-color: rgba(var(--druppy-accent-rgb), 0.16) !important;
+  color: var(--druppy-accent) !important;
   transform: scale(1.08) !important;
 }
 
 .druppy-footer-btn.active {
-  background-color: rgba(249, 115, 22, 0.28) !important;
-  color: #f97316 !important;
+  background-color: rgba(var(--druppy-accent-rgb), 0.28) !important;
+  color: var(--druppy-accent) !important;
 }
 
 /* ==========================================================================
@@ -116,14 +197,14 @@ footer div[role="row"] {
   justify-content: center;
   font-size: 20px;
   cursor: pointer;
-  color: #aebac1;
+  color: var(--druppy-text-2);
   transition: all 0.2s ease;
   position: relative;
 }
 
 .druppy-rail-btn:hover {
-  background-color: #202c33;
-  color: #f97316;
+  background-color: var(--druppy-surface-2);
+  color: var(--druppy-accent);
   transform: scale(1.08);
 }
 
@@ -133,22 +214,22 @@ footer div[role="row"] {
   right: 4px;
   width: 8px;
   height: 8px;
-  background-color: #f97316;
+  background-color: var(--druppy-accent);
   border-radius: 50%;
-  border: 2px solid #111b21;
+  border: 2px solid var(--druppy-bg);
 }
 
 /* ==========================================================================
    3. STICKER PANEL (DUAL VIEW: POPUP / SIDEBAR KANAN)
    ========================================================================== */
 #druppy-panel {
-  background-color: #111b21;
+  background-color: var(--druppy-bg);
   z-index: 1000;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #e9edef;
+  color: var(--druppy-text);
   box-sizing: border-box;
 }
 
@@ -160,7 +241,7 @@ footer div[role="row"] {
   width: 390px;
   height: 460px;
   max-height: 82vh;
-  border: 1px solid #222e35;
+  border: 1px solid var(--druppy-border);
   border-radius: 16px;
   box-shadow: 0 12px 38px rgba(0, 0, 0, 0.75);
   transform-origin: bottom left;
@@ -182,7 +263,7 @@ footer div[role="row"] {
   width: 380px;
   max-width: 90vw;
   height: 100vh;
-  border-left: 1px solid #2a3942;
+  border-left: 1px solid var(--druppy-border-2);
   border-top: none;
   border-right: none;
   border-bottom: none;
@@ -201,11 +282,11 @@ footer div[role="row"] {
 /* Header inside Panel */
 .druppy-header {
   padding: 11px 14px;
-  background-color: #202c33;
+  background-color: var(--druppy-surface-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #2a3942;
+  border-bottom: 1px solid var(--druppy-border-2);
   flex-shrink: 0;
 }
 
@@ -215,17 +296,17 @@ footer div[role="row"] {
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #f97316;
+  color: var(--druppy-accent);
 }
 
 .druppy-header-badge {
   font-size: 10px;
   font-weight: 500;
   padding: 2px 7px;
-  background: rgba(249, 115, 22, 0.15);
-  color: #f97316;
+  background: rgba(var(--druppy-accent-rgb), 0.15);
+  color: var(--druppy-accent);
   border-radius: 10px;
-  border: 1px solid rgba(249, 115, 22, 0.3);
+  border: 1px solid rgba(var(--druppy-accent-rgb), 0.3);
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
@@ -234,12 +315,19 @@ footer div[role="row"] {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
 }
+
+/* Header popup: hanya logo + badge, cegah tombol terpotong */
+.druppy-header { gap: 8px; }
+.druppy-header-title { flex-shrink: 0; }
+.druppy-header-actions .druppy-btn-link { white-space: nowrap; flex-shrink: 0; }
 
 .druppy-btn-link {
   background: transparent;
-  border: 1px solid #374248;
-  color: #aebac1;
+  border: 1px solid var(--druppy-border-3);
+  color: var(--druppy-text-2);
   font-size: 11px;
   padding: 3px 8px;
   border-radius: 12px;
@@ -252,15 +340,15 @@ footer div[role="row"] {
 }
 
 .druppy-btn-link:hover {
-  border-color: #f97316;
-  color: #f97316;
-  background: rgba(249, 115, 22, 0.08);
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
+  background: rgba(var(--druppy-accent-rgb), 0.08);
 }
 
 .druppy-btn-icon {
   background: transparent;
   border: none;
-  color: #aebac1;
+  color: var(--druppy-text-2);
   font-size: 15px;
   cursor: pointer;
   padding: 4px 6px;
@@ -269,16 +357,16 @@ footer div[role="row"] {
 }
 
 .druppy-btn-icon:hover {
-  background: #2a3942;
-  color: #e9edef;
+  background: var(--druppy-border-2);
+  color: var(--druppy-text);
 }
 
 /* Tabs */
 .druppy-tabs {
   display: flex;
   align-items: center;
-  background-color: #111b21;
-  border-bottom: 1px solid #222e35;
+  background-color: var(--druppy-bg);
+  border-bottom: 1px solid var(--druppy-border);
   padding: 8px 10px;
   gap: 6px;
   overflow-x: auto;
@@ -294,8 +382,8 @@ footer div[role="row"] {
   border-radius: 16px;
   font-size: 12px;
   font-weight: 500;
-  background-color: #202c33;
-  color: #aebac1;
+  background-color: var(--druppy-surface-2);
+  color: var(--druppy-text-2);
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
@@ -306,25 +394,25 @@ footer div[role="row"] {
 }
 
 .druppy-tab:hover {
-  background-color: #2a3942;
-  color: #e9edef;
+  background-color: var(--druppy-border-2);
+  color: var(--druppy-text);
 }
 
 .druppy-tab.active {
-  background-color: rgba(249, 115, 22, 0.2);
-  color: #f97316;
-  border-color: #f97316;
+  background-color: rgba(var(--druppy-accent-rgb), 0.2);
+  color: var(--druppy-accent);
+  border-color: var(--druppy-accent);
 }
 
 .druppy-tab-add {
   background-color: transparent;
-  border: 1px dashed #374248;
-  color: #aebac1;
+  border: 1px dashed var(--druppy-border-3);
+  color: var(--druppy-text-2);
 }
 
 .druppy-tab-add:hover {
-  border-color: #f97316;
-  color: #f97316;
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
 }
 
 /* Toolbar */
@@ -333,17 +421,17 @@ footer div[role="row"] {
   align-items: center;
   justify-content: space-between;
   padding: 6px 12px;
-  background-color: #182229;
-  border-bottom: 1px solid #222e35;
+  background-color: var(--druppy-surface);
+  border-bottom: 1px solid var(--druppy-border);
   font-size: 11px;
-  color: #8696a0;
+  color: var(--druppy-muted);
   flex-shrink: 0;
 }
 
 .druppy-btn-action {
-  background: #202c33;
-  border: 1px solid #2a3942;
-  color: #e9edef;
+  background: var(--druppy-surface-2);
+  border: 1px solid var(--druppy-border-2);
+  color: var(--druppy-text);
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 11px;
@@ -355,9 +443,9 @@ footer div[role="row"] {
 }
 
 .druppy-btn-action:hover {
-  background: #2a3942;
-  border-color: #f97316;
-  color: #f97316;
+  background: var(--druppy-border-2);
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
 }
 
 /* Sticker Grid Area in Popover / Sidebar */
@@ -376,14 +464,14 @@ footer div[role="row"] {
   width: 5px;
 }
 .druppy-body::-webkit-scrollbar-thumb {
-  background: #2a3942;
+  background: var(--druppy-border-2);
   border-radius: 3px;
 }
 
 /* Single Sticker Item */
 .druppy-sticker-item {
-  background-color: #182229;
-  border: 1px solid #222e35;
+  background-color: var(--druppy-surface);
+  border: 1px solid var(--druppy-border);
   border-radius: 10px;
   padding: 4px;
   display: flex;
@@ -397,8 +485,8 @@ footer div[role="row"] {
 
 .druppy-sticker-item:hover {
   transform: scale(1.08);
-  border-color: #f97316;
-  background-color: #202c33;
+  border-color: var(--druppy-accent);
+  background-color: var(--druppy-surface-2);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   z-index: 2;
 }
@@ -440,7 +528,7 @@ footer div[role="row"] {
   align-items: center;
   justify-content: center;
   padding: 30px 16px;
-  color: #8696a0;
+  color: var(--druppy-muted);
   text-align: center;
   font-size: 12px;
   gap: 8px;
@@ -474,7 +562,7 @@ footer div[role="row"] {
   height: 100vh;
   max-width: 100vw;
   max-height: 100vh;
-  background-color: #111b21;
+  background-color: var(--druppy-bg);
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -482,7 +570,7 @@ footer div[role="row"] {
   flex-direction: column;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #e9edef;
+  color: var(--druppy-text);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -492,7 +580,7 @@ footer div[role="row"] {
   max-width: 94vw;
   height: 650px;
   max-height: 92vh;
-  border: 1px solid #222e35;
+  border: 1px solid var(--druppy-border);
   border-radius: 18px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
   transform: scale(0.96);
@@ -505,11 +593,11 @@ footer div[role="row"] {
 /* Dashboard Header */
 .druppy-dash-header {
   padding: 14px 24px;
-  background-color: #202c33;
+  background-color: var(--druppy-surface-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #2a3942;
+  border-bottom: 1px solid var(--druppy-border-2);
   flex-shrink: 0;
 }
 
@@ -522,13 +610,13 @@ footer div[role="row"] {
 .druppy-dash-header-title {
   font-size: 18px;
   font-weight: 700;
-  color: #f97316;
+  color: var(--druppy-accent);
   letter-spacing: 0.2px;
 }
 
 .druppy-dash-header-subtitle {
   font-size: 11px;
-  color: #8696a0;
+  color: var(--druppy-muted);
   margin-top: 1px;
 }
 
@@ -539,9 +627,9 @@ footer div[role="row"] {
 }
 
 .druppy-dash-btn-close {
-  background: #2a3942;
-  border: 1px solid #374248;
-  color: #e9edef;
+  background: var(--druppy-border-2);
+  border: 1px solid var(--druppy-border-3);
+  color: var(--druppy-text);
   width: 34px;
   height: 34px;
   border-radius: 8px;
@@ -568,8 +656,8 @@ footer div[role="row"] {
 /* Dashboard Sidebar */
 .druppy-dash-sidebar {
   width: 280px;
-  background-color: #182229;
-  border-right: 1px solid #222e35;
+  background-color: var(--druppy-surface);
+  border-right: 1px solid var(--druppy-border);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -579,10 +667,10 @@ footer div[role="row"] {
   padding: 14px 18px;
   font-size: 11px;
   font-weight: 700;
-  color: #8696a0;
+  color: var(--druppy-muted);
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  border-bottom: 1px solid #222e35;
+  border-bottom: 1px solid var(--druppy-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -602,7 +690,7 @@ footer div[role="row"] {
   border-radius: 10px;
   font-size: 13px;
   font-weight: 500;
-  color: #aebac1;
+  color: var(--druppy-text-2);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -612,26 +700,26 @@ footer div[role="row"] {
 }
 
 .druppy-dash-pack-item:hover {
-  background-color: #202c33;
-  color: #e9edef;
+  background-color: var(--druppy-surface-2);
+  color: var(--druppy-text);
 }
 
 .druppy-dash-pack-item.active {
-  background-color: rgba(249, 115, 22, 0.16);
-  border-color: rgba(249, 115, 22, 0.35);
-  color: #f97316;
+  background-color: rgba(var(--druppy-accent-rgb), 0.16);
+  border-color: rgba(var(--druppy-accent-rgb), 0.35);
+  color: var(--druppy-accent);
   font-weight: 600;
 }
 
 .druppy-dash-sidebar-actions {
   padding: 12px 14px;
-  border-top: 1px solid #222e35;
+  border-top: 1px solid var(--druppy-border);
 }
 
 .druppy-btn-primary {
   width: 100%;
   padding: 10px;
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  background: linear-gradient(135deg, var(--druppy-accent) 0%, var(--druppy-accent-strong) 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -654,8 +742,8 @@ footer div[role="row"] {
 .druppy-dash-settings-card {
   margin: 0 12px 14px 12px;
   padding: 12px;
-  background-color: #202c33;
-  border: 1px solid #2a3942;
+  background-color: var(--druppy-surface-2);
+  border: 1px solid var(--druppy-border-2);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -665,7 +753,7 @@ footer div[role="row"] {
 .druppy-dash-settings-title {
   font-size: 11px;
   font-weight: 700;
-  color: #8696a0;
+  color: var(--druppy-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -681,9 +769,9 @@ footer div[role="row"] {
   border-radius: 6px;
   font-size: 11px;
   font-weight: 500;
-  border: 1px solid #374248;
-  background: #182229;
-  color: #aebac1;
+  border: 1px solid var(--druppy-border-3);
+  background: var(--druppy-surface);
+  color: var(--druppy-text-2);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -693,20 +781,20 @@ footer div[role="row"] {
 }
 
 .druppy-dash-mode-btn:hover {
-  border-color: #f97316;
-  color: #f97316;
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
 }
 
 .druppy-dash-mode-btn.active {
-  background: rgba(249, 115, 22, 0.2);
-  border-color: #f97316;
-  color: #f97316;
+  background: rgba(var(--druppy-accent-rgb), 0.2);
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
   font-weight: 600;
 }
 
 .druppy-dash-settings-hint {
   font-size: 11px;
-  color: #8696a0;
+  color: var(--druppy-muted);
   line-height: 1.3;
 }
 
@@ -718,7 +806,7 @@ footer div[role="row"] {
   overflow-y: auto;
   padding: 24px 32px;
   gap: 18px;
-  background-color: #111b21;
+  background-color: var(--druppy-bg);
 }
 
 .druppy-dash-main-header {
@@ -726,32 +814,32 @@ footer div[role="row"] {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 16px;
-  border-bottom: 1px solid #222e35;
+  border-bottom: 1px solid var(--druppy-border);
   flex-shrink: 0;
 }
 
 .druppy-dash-pack-title {
   font-size: 22px;
   font-weight: 700;
-  color: #e9edef;
+  color: var(--druppy-text);
 }
 
 .druppy-dash-pack-meta {
   font-size: 12px;
-  color: #8696a0;
+  color: var(--druppy-muted);
   margin-top: 4px;
 }
 
 .druppy-dropzone {
-  border: 2px dashed #2a3942;
+  border: 2px dashed var(--druppy-border-2);
   border-radius: 14px;
   padding: 28px 20px;
   text-align: center;
-  color: #8696a0;
+  color: var(--druppy-muted);
   font-size: 13px;
   cursor: pointer;
   transition: all 0.2s;
-  background: #182229;
+  background: var(--druppy-surface);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -759,9 +847,9 @@ footer div[role="row"] {
 }
 
 .druppy-dropzone:hover, .druppy-dropzone.dragover {
-  border-color: #f97316;
-  background: rgba(249, 115, 22, 0.06);
-  color: #f97316;
+  border-color: var(--druppy-accent);
+  background: rgba(var(--druppy-accent-rgb), 0.06);
+  color: var(--druppy-accent);
 }
 
 .druppy-dash-grid {
@@ -772,8 +860,8 @@ footer div[role="row"] {
 
 .druppy-dash-sticker-card {
   height: 110px;
-  background-color: #182229;
-  border: 1px solid #222e35;
+  background-color: var(--druppy-surface);
+  border: 1px solid var(--druppy-border);
   border-radius: 12px;
   padding: 8px;
   display: flex;
@@ -785,8 +873,8 @@ footer div[role="row"] {
 }
 
 .druppy-dash-sticker-card:hover {
-  border-color: #f97316;
-  background-color: #202c33;
+  border-color: var(--druppy-accent);
+  background-color: var(--druppy-surface-2);
   transform: scale(1.06);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
@@ -816,12 +904,12 @@ footer div[role="row"] {
 
 /* Checkerboard background for transparent sticker visualization */
 .druppy-checkerboard {
-  background-color: #111b21;
+  background-color: var(--druppy-bg);
   background-image:
-    linear-gradient(45deg, #182229 25%, transparent 25%),
-    linear-gradient(-45deg, #182229 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #182229 75%),
-    linear-gradient(-45deg, transparent 75%, #182229 75%);
+    linear-gradient(45deg, var(--druppy-surface) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--druppy-surface) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--druppy-surface) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--druppy-surface) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
 }
@@ -851,15 +939,16 @@ footer div[role="row"] {
 .druppy-detail-modal {
   width: 440px;
   max-width: 92vw;
-  background-color: #111b21;
-  border: 1px solid #2a3942;
+  max-height: calc(100vh - 32px);
+  background-color: var(--druppy-bg);
+  border: 1px solid var(--druppy-border-2);
   border-radius: 16px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #e9edef;
+  color: var(--druppy-text);
   transform: scale(0.94);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -870,11 +959,11 @@ footer div[role="row"] {
 
 .druppy-detail-header {
   padding: 12px 18px;
-  background-color: #202c33;
+  background-color: var(--druppy-surface-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #2a3942;
+  border-bottom: 1px solid var(--druppy-border-2);
 }
 
 .druppy-detail-header-left {
@@ -883,11 +972,13 @@ footer div[role="row"] {
   gap: 10px;
   font-size: 15px;
   font-weight: 600;
-  color: #f97316;
+  color: var(--druppy-accent);
 }
 
 .druppy-detail-body {
   padding: 24px;
+  overflow-y: auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -898,7 +989,7 @@ footer div[role="row"] {
   width: 200px;
   height: 200px;
   border-radius: 14px;
-  border: 1px solid #2a3942;
+  border: 1px solid var(--druppy-border-2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -929,11 +1020,11 @@ footer div[role="row"] {
 
 .druppy-detail-name-input {
   flex: 1;
-  background: #182229;
-  border: 1px solid #2a3942;
+  background: var(--druppy-surface);
+  border: 1px solid var(--druppy-border-2);
   border-radius: 8px;
   padding: 8px 12px;
-  color: #e9edef;
+  color: var(--druppy-text);
   font-size: 14px;
   font-weight: 500;
   outline: none;
@@ -941,8 +1032,8 @@ footer div[role="row"] {
 }
 
 .druppy-detail-name-input:focus {
-  border-color: #f97316;
-  background: #202c33;
+  border-color: var(--druppy-accent);
+  background: var(--druppy-surface-2);
 }
 
 .druppy-detail-tags {
@@ -955,10 +1046,10 @@ footer div[role="row"] {
 .druppy-detail-tag {
   font-size: 11px;
   padding: 3px 8px;
-  background: #182229;
-  border: 1px solid #2a3942;
+  background: var(--druppy-surface);
+  border: 1px solid var(--druppy-border-2);
   border-radius: 6px;
-  color: #8696a0;
+  color: var(--druppy-muted);
 }
 
 .druppy-detail-tag.status-ready {
@@ -969,8 +1060,8 @@ footer div[role="row"] {
 
 .druppy-detail-footer {
   padding: 14px 20px;
-  background-color: #182229;
-  border-top: 1px solid #222e35;
+  background-color: var(--druppy-surface);
+  border-top: 1px solid var(--druppy-border);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1008,9 +1099,9 @@ footer div[role="row"] {
 .druppy-detail-btn-crop {
   flex: 1;
   padding: 9px 12px;
-  background: #202c33;
-  border: 1px solid #2a3942;
-  color: #e9edef;
+  background: var(--druppy-surface-2);
+  border: 1px solid var(--druppy-border-2);
+  color: var(--druppy-text);
   border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
@@ -1023,9 +1114,9 @@ footer div[role="row"] {
 }
 
 .druppy-detail-btn-crop:hover {
-  border-color: #f97316;
-  color: #f97316;
-  background: #2a3942;
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
+  background: var(--druppy-border-2);
 }
 
 .druppy-detail-btn-delete {
@@ -1074,15 +1165,15 @@ footer div[role="row"] {
 .druppy-crop-modal {
   width: 580px;
   max-width: 95vw;
-  background-color: #111b21;
-  border: 1px solid #2a3942;
+  background-color: var(--druppy-bg);
+  border: 1px solid var(--druppy-border-2);
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #e9edef;
+  color: var(--druppy-text);
   transform: scale(0.95);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1093,11 +1184,11 @@ footer div[role="row"] {
 
 .druppy-crop-header {
   padding: 13px 20px;
-  background-color: #202c33;
+  background-color: var(--druppy-surface-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #2a3942;
+  border-bottom: 1px solid var(--druppy-border-2);
 }
 
 .druppy-crop-header-title {
@@ -1106,14 +1197,14 @@ footer div[role="row"] {
   gap: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #f97316;
+  color: var(--druppy-accent);
 }
 
 /* Toolbar inside Crop Modal */
 .druppy-crop-toolbar {
   padding: 10px 18px;
-  background-color: #182229;
-  border-bottom: 1px solid #222e35;
+  background-color: var(--druppy-surface);
+  border-bottom: 1px solid var(--druppy-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1128,9 +1219,9 @@ footer div[role="row"] {
 }
 
 .druppy-crop-btn {
-  background: #202c33;
-  border: 1px solid #2a3942;
-  color: #aebac1;
+  background: var(--druppy-surface-2);
+  border: 1px solid var(--druppy-border-2);
+  color: var(--druppy-text-2);
   padding: 5px 10px;
   border-radius: 6px;
   font-size: 12px;
@@ -1142,14 +1233,14 @@ footer div[role="row"] {
 }
 
 .druppy-crop-btn:hover {
-  border-color: #f97316;
-  color: #f97316;
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
 }
 
 .druppy-crop-btn.active {
-  background: rgba(249, 115, 22, 0.2);
-  border-color: #f97316;
-  color: #f97316;
+  background: rgba(var(--druppy-accent-rgb), 0.2);
+  border-color: var(--druppy-accent);
+  color: var(--druppy-accent);
   font-weight: 600;
 }
 
@@ -1163,7 +1254,7 @@ footer div[role="row"] {
   justify-content: center;
   overflow: hidden;
   user-select: none;
-  background: #0b141a;
+  background: var(--druppy-bg-deep);
 }
 
 .druppy-crop-container {
@@ -1187,7 +1278,7 @@ footer div[role="row"] {
 /* Crop Box Overlay */
 .druppy-crop-box {
   position: absolute;
-  border: 2px dashed #f97316;
+  border: 2px dashed var(--druppy-accent);
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
   cursor: move;
   box-sizing: border-box;
@@ -1224,7 +1315,7 @@ footer div[role="row"] {
   position: absolute;
   width: 12px;
   height: 12px;
-  background-color: #f97316;
+  background-color: var(--druppy-accent);
   border: 2px solid #ffffff;
   border-radius: 2px;
   box-sizing: border-box;
@@ -1242,8 +1333,8 @@ footer div[role="row"] {
 
 .druppy-crop-footer {
   padding: 14px 20px;
-  background-color: #182229;
-  border-top: 1px solid #222e35;
+  background-color: var(--druppy-surface);
+  border-top: 1px solid var(--druppy-border);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1256,14 +1347,14 @@ footer div[role="row"] {
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%) translateY(50px);
-  background-color: #202c33;
-  color: #e9edef;
+  background-color: var(--druppy-surface-2);
+  color: var(--druppy-text);
   padding: 10px 22px;
   border-radius: 24px;
   font-size: 13px;
   font-weight: 500;
   box-shadow: 0 6px 24px rgba(0,0,0,0.6);
-  border: 1px solid #2a3942;
+  border: 1px solid var(--druppy-border-2);
   z-index: 100020;
   opacity: 0;
   transition: all 0.25s ease;
@@ -1286,7 +1377,7 @@ footer div[role="row"] {
   align-items: center !important;
   padding: 8px 16px !important;
   cursor: pointer !important;
-  color: #e9edef !important;
+  color: var(--druppy-text) !important;
   font-size: 14px !important;
   line-height: 1.2 !important;
   transition: background-color 0.15s ease, color 0.15s ease !important;
@@ -1299,8 +1390,8 @@ footer div[role="row"] {
 }
 
 .druppy-context-menu-item:hover {
-  background-color: rgba(249, 115, 22, 0.16) !important;
-  color: #f97316 !important;
+  background-color: rgba(var(--druppy-accent-rgb), 0.16) !important;
+  color: var(--druppy-accent) !important;
 }
 
 .druppy-context-menu-inner {
@@ -1338,10 +1429,10 @@ footer div[role="row"] {
   justify-content: center !important;
   gap: 8px !important;
   padding: 8px 18px !important;
-  background-color: #202c33 !important;
-  border: 1px solid rgba(249, 115, 22, 0.6) !important;
+  background-color: var(--druppy-surface-2) !important;
+  border: 1px solid rgba(var(--druppy-accent-rgb), 0.6) !important;
   border-radius: 20px !important;
-  color: #f97316 !important;
+  color: var(--druppy-accent) !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
   cursor: pointer !important;
@@ -1351,10 +1442,10 @@ footer div[role="row"] {
 }
 
 .druppy-native-modal-btn:hover {
-  background-color: rgba(249, 115, 22, 0.18) !important;
-  border-color: #f97316 !important;
+  background-color: rgba(var(--druppy-accent-rgb), 0.18) !important;
+  border-color: var(--druppy-accent) !important;
   transform: scale(1.05) !important;
-  color: #fb923c !important;
+  color: var(--druppy-accent-light) !important;
 }
 
 .druppy-btn-logo-small {
@@ -1376,7 +1467,7 @@ footer div[role="row"] {
 .druppy-detail-pack-label {
   font-size: 11px !important;
   font-weight: 700 !important;
-  color: #8696a0 !important;
+  color: var(--druppy-muted) !important;
   text-transform: uppercase !important;
   letter-spacing: 0.5px !important;
   flex-shrink: 0 !important;
@@ -1384,11 +1475,11 @@ footer div[role="row"] {
 
 .druppy-detail-pack-select {
   flex: 1 !important;
-  background: #182229 !important;
-  border: 1px solid #2a3942 !important;
+  background: var(--druppy-surface) !important;
+  border: 1px solid var(--druppy-border-2) !important;
   border-radius: 8px !important;
   padding: 7px 10px !important;
-  color: #e9edef !important;
+  color: var(--druppy-text) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   outline: none !important;
@@ -1398,8 +1489,8 @@ footer div[role="row"] {
 
 .druppy-detail-pack-select:focus,
 .druppy-detail-pack-select:hover {
-  border-color: #f97316 !important;
-  background-color: #202c33 !important;
+  border-color: var(--druppy-accent) !important;
+  background-color: var(--druppy-surface-2) !important;
 }
 
 /* ==========================================================================
@@ -1408,8 +1499,8 @@ footer div[role="row"] {
 .druppy-slash-palette {
   position: fixed;
   z-index: 10001;
-  background-color: #111b21;
-  border: 1px solid #2a3942;
+  background-color: var(--druppy-bg);
+  border: 1px solid var(--druppy-border-2);
   border-radius: 14px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
   width: 440px;
@@ -1419,7 +1510,7 @@ footer div[role="row"] {
   flex-direction: column;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #e9edef;
+  color: var(--druppy-text);
   transform-origin: bottom left;
   transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1432,11 +1523,11 @@ footer div[role="row"] {
 
 .druppy-slash-header {
   padding: 8px 14px;
-  background-color: #202c33;
+  background-color: var(--druppy-surface-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #2a3942;
+  border-bottom: 1px solid var(--druppy-border-2);
   flex-shrink: 0;
 }
 
@@ -1456,14 +1547,14 @@ footer div[role="row"] {
 .druppy-slash-title {
   font-size: 12.5px;
   font-weight: 700;
-  color: #f97316;
+  color: var(--druppy-accent);
 }
 
 .druppy-slash-query {
   font-size: 11px;
-  background: rgba(249, 115, 22, 0.2);
-  color: #f97316;
-  border: 1px solid rgba(249, 115, 22, 0.4);
+  background: rgba(var(--druppy-accent-rgb), 0.2);
+  color: var(--druppy-accent);
+  border: 1px solid rgba(var(--druppy-accent-rgb), 0.4);
   padding: 1px 7px;
   border-radius: 10px;
   font-family: monospace;
@@ -1472,20 +1563,20 @@ footer div[role="row"] {
 
 .druppy-slash-hint {
   font-size: 11px;
-  color: #8696a0;
+  color: var(--druppy-muted);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .druppy-slash-hint b {
-  color: #e9edef;
+  color: var(--druppy-text);
 }
 
 .druppy-slash-btn-close {
   background: transparent;
   border: none;
-  color: #8696a0;
+  color: var(--druppy-muted);
   font-size: 13px;
   cursor: pointer;
   padding: 2px 4px;
@@ -1493,8 +1584,8 @@ footer div[role="row"] {
 }
 
 .druppy-slash-btn-close:hover {
-  background: #2a3942;
-  color: #e9edef;
+  background: var(--druppy-border-2);
+  color: var(--druppy-text);
 }
 
 .druppy-slash-grid {
@@ -1507,8 +1598,8 @@ footer div[role="row"] {
 }
 
 .druppy-slash-item {
-  background-color: #182229;
-  border: 1.5px solid #222e35;
+  background-color: var(--druppy-surface);
+  border: 1.5px solid var(--druppy-border);
   border-radius: 10px;
   padding: 6px;
   display: flex;
@@ -1523,10 +1614,10 @@ footer div[role="row"] {
 }
 
 .druppy-slash-item:hover, .druppy-slash-item.selected {
-  border-color: #f97316;
-  background-color: #202c33;
+  border-color: var(--druppy-accent);
+  background-color: var(--druppy-surface-2);
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+  box-shadow: 0 4px 12px rgba(var(--druppy-accent-rgb), 0.25);
 }
 
 .druppy-slash-item img {
@@ -1538,7 +1629,7 @@ footer div[role="row"] {
 
 .druppy-slash-item-name {
   font-size: 10px;
-  color: #8696a0;
+  color: var(--druppy-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1548,7 +1639,7 @@ footer div[role="row"] {
 
 .druppy-slash-item.selected .druppy-slash-item-name,
 .druppy-slash-item:hover .druppy-slash-item-name {
-  color: #f97316;
+  color: var(--druppy-accent);
   font-weight: 600;
 }
 
@@ -1556,6 +1647,305 @@ footer div[role="row"] {
   grid-column: 1 / -1;
   padding: 24px 10px;
   text-align: center;
-  color: #8696a0;
+  color: var(--druppy-muted);
   font-size: 12px;
+}
+
+/* =========================================================================
+   STIKER BERSUARA
+   ========================================================================= */
+.druppy-detail-tag.status-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(var(--druppy-accent-rgb), 0.12);
+  border-color: rgba(var(--druppy-accent-rgb), 0.35);
+  color: var(--druppy-accent);
+}
+
+.druppy-detail-tag.status-sound svg {
+  width: 12px;
+  height: 12px;
+}
+
+.druppy-sound-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--druppy-surface);
+  border: 1px solid var(--druppy-border-2);
+  border-radius: 10px;
+}
+
+.druppy-sound-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--druppy-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.druppy-sound-title svg {
+  color: var(--druppy-accent);
+}
+
+.druppy-sound-limit {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--druppy-muted);
+}
+
+.druppy-sound-hint {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--druppy-muted);
+}
+
+.druppy-sound-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.druppy-sound-actions .druppy-btn-action {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.druppy-sound-actions .druppy-btn-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.druppy-sound-actions .druppy-btn-action.recording {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #ef4444;
+  animation: druppy-rec-pulse 1s ease-in-out infinite;
+}
+
+@keyframes druppy-rec-pulse {
+  50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+}
+
+.druppy-sound-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.druppy-sound-player audio {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+}
+
+.druppy-sound-duration {
+  font-size: 11px;
+  color: var(--druppy-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.druppy-sound-remove:hover {
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+
+.druppy-sound-badge {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--druppy-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.druppy-sound-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* =========================================================================
+   STIKER 3D RESMI WHATSAPP (LOTTIE)
+   ========================================================================= */
+.druppy-detail-tag.status-lottie {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+}
+
+.druppy-lottie-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #0ea5e9;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* WhatsApp tidak memasang reset [hidden], jadi tag yang di-hide harus dipaksa disembunyikan */
+.druppy-detail-tag[hidden],
+.druppy-sound-section [hidden] {
+  display: none !important;
+}
+
+/* Tombol "Tambah ke Reextended" melayang menempel di menu titik 3 WhatsApp */
+.druppy-context-floating {
+  position: fixed;
+  z-index: 2147483000;
+  background: var(--druppy-surface-3);
+  border: 1px solid rgba(var(--druppy-accent-rgb), 0.45);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  box-sizing: border-box;
+  min-width: 180px;
+}
+
+/* =========================================================================
+   PEMILIH TEMA & HEADER DASHBOARD (mode jendela)
+   ========================================================================= */
+.druppy-dash-settings-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.druppy-dash-theme-title {
+  margin-top: 6px;
+}
+
+.druppy-dash-theme-options {
+  display: flex;
+  gap: 6px;
+}
+
+.druppy-dash-theme-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 4px;
+  background: var(--druppy-surface);
+  border: 1px solid var(--druppy-border-2);
+  border-radius: 8px;
+  color: var(--druppy-text-2);
+  font-size: 11px;
+  overflow: hidden;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.druppy-dash-theme-btn:hover {
+  border-color: var(--druppy-accent);
+  color: var(--druppy-text);
+}
+
+.druppy-dash-theme-btn.active {
+  border-color: var(--druppy-accent);
+  background: rgba(var(--druppy-accent-rgb), 0.14);
+  color: var(--druppy-accent);
+}
+
+.druppy-theme-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--druppy-border-3);
+  box-sizing: border-box;
+}
+
+/* Header paket: judul fleksibel, tombol tidak terpecah 2 baris & turun baris bila sempit */
+.druppy-dash-main-header {
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.druppy-dash-main-header > div:first-child {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.druppy-dash-main-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.druppy-dash-main-actions .druppy-btn-action {
+  white-space: nowrap;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.druppy-dash-pack-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================================
+   GLASSMORPHISM PUTIH: efek kaca buram pada kontainer utama
+   ========================================================================= */
+:root[data-druppy-theme="glass"] #druppy-panel,
+:root[data-druppy-theme="glass"] #druppy-dashboard-modal,
+:root[data-druppy-theme="glass"] .druppy-detail-modal,
+:root[data-druppy-theme="glass"] .druppy-crop-modal,
+:root[data-druppy-theme="glass"] #druppy-toast,
+:root[data-druppy-theme="glass"] .druppy-context-floating {
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root[data-druppy-theme="glass"] #druppy-modal-overlay,
+:root[data-druppy-theme="glass"] #druppy-detail-overlay,
+:root[data-druppy-theme="glass"] #druppy-crop-overlay {
+  background-color: rgba(226, 232, 240, 0.28);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+:root[data-druppy-theme="glass"] #druppy-toast {
+  color: var(--druppy-text);
+}
+
+/* Pemilih tema: grid 2 kolom (5 pilihan) */
+.druppy-dash-theme-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.druppy-dash-theme-btn {
+  justify-content: flex-start;
+  padding: 7px 8px;
+}
+
+.druppy-dash-theme-btn:first-child {
+  grid-column: 1 / -1;
 }

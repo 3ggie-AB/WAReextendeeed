@@ -17,7 +17,7 @@
 
   // --- CUSTOM SVG ICONS (Replaces all emojis) ---
   const ICONS = {
-    sticker: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8l7-7V6a3 3 0 0 0-3-3z" fill="rgba(249, 115, 22, 0.15)" stroke="#f97316"/><path d="M14 21v-5a2 2 0 0 1 2-2h5" stroke="#f97316"/><circle cx="9" cy="10" r="1.2" fill="#f97316" stroke="none"/><circle cx="14" cy="10" r="1.2" fill="#f97316" stroke="none"/><path d="M9.5 14c.8.6 1.7.6 2.5 0" stroke="#f97316" stroke-width="1.6"/></svg>`,
+    sticker: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8l7-7V6a3 3 0 0 0-3-3z" style="fill:rgba(var(--druppy-accent-rgb), 0.15);stroke:var(--druppy-accent)"/><path d="M14 21v-5a2 2 0 0 1 2-2h5" style="stroke:var(--druppy-accent)"/><circle cx="9" cy="10" r="1.2" style="fill:var(--druppy-accent)" stroke="none"/><circle cx="14" cy="10" r="1.2" style="fill:var(--druppy-accent)" stroke="none"/><path d="M9.5 14c.8.6 1.7.6 2.5 0" style="stroke:var(--druppy-accent)" stroke-width="1.6"/></svg>`,
     send: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
     crop: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>`,
     edit: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
@@ -35,6 +35,9 @@
     check: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
     alert: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
     package: `<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+    sound: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+    mic: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>`,
+    music: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
     reset: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`
   };
 
@@ -76,6 +79,110 @@
   let isWppReady = false;
   let viewMode = 'popup'; // 'popup' | 'sidebar'
   let isDashFullscreen = true;
+  let colorTheme = 'blue'; // 'blue' (default) | 'wa-system' | 'wa-dark' | 'wa-light' | 'glass'
+
+  // --- TEMA WARNA ---
+  const COLOR_THEMES = [
+    { id: 'blue', label: 'Biru (Default)', swatch: '#2f8cff', hint: 'Biru gelap sesuai logo WhatsappReextended' },
+    { id: 'wa-system', label: 'WA Sistem', swatch: 'linear-gradient(135deg, #1d1f1f 50%, #f7f5f3 50%)', hint: 'Mengikuti warna & mode gelap/terang WhatsApp Web' },
+    { id: 'wa-dark', label: 'WA Gelap', swatch: '#1d1f1f', hint: 'Warna WhatsApp mode gelap' },
+    { id: 'wa-light', label: 'WA Terang', swatch: '#f7f5f3', hint: 'Warna WhatsApp mode terang' },
+    { id: 'glass', label: 'Glass Putih', swatch: 'linear-gradient(135deg, #ffffff, #cfe2ff)', hint: 'Kaca putih buram (glassmorphism) dengan aksen biru' }
+  ];
+  // Nama tema lama yang tersimpan sebelum tema diperbarui
+  const LEGACY_THEMES = { whatsapp: 'wa-system', orange: 'blue' };
+
+  // Variabel tema yang diisi dari warna WhatsApp Web saat tema "WhatsApp" aktif
+  const WA_LIVE_VARS = ['--druppy-bg-deep', '--druppy-bg', '--druppy-surface', '--druppy-surface-2', '--druppy-surface-3',
+    '--druppy-border', '--druppy-border-2', '--druppy-border-3', '--druppy-text', '--druppy-text-2', '--druppy-muted',
+    '--druppy-accent', '--druppy-accent-rgb', '--druppy-accent-light', '--druppy-accent-strong'];
+
+  // Ubah warna CSS apa pun (hex, rgb, nama) menjadi [r, g, b, a]
+  function parseCssColor(color) {
+    const probe = document.createElement('span');
+    probe.style.color = color;
+    probe.style.display = 'none';
+    document.body.appendChild(probe);
+    const m = getComputedStyle(probe).color.match(/[\d.]+/g) || [];
+    probe.remove();
+    return m.length >= 3 ? [Number(m[0]), Number(m[1]), Number(m[2]), m[3] !== undefined ? Number(m[3]) : 1] : null;
+  }
+
+  // Ambil warna yang sedang dipakai WhatsApp Web (desain WDS 2026), mengikuti mode gelap/terangnya
+  function readWhatsAppPalette() {
+    const st = getComputedStyle(document.body);
+    const v = (name) => st.getPropertyValue(name).trim();
+    const app = v('--app-background');
+    const navbar = v('--navbar-background');
+    const primary = v('--primary');
+    if (!app || !navbar || !primary) return null;
+    const bg = parseCssColor(app);
+    const text = parseCssColor(primary);
+    if (!bg || !text) return null;
+    const isDark = (0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]) < 128;
+    const t = `${text[0]}, ${text[1]}, ${text[2]}`;
+    // Aksen = warna aksen WhatsApp saat ini (bisa berubah sesuai tema chat); bila abu-abu, pakai hijau
+    const fallbackGreen = isDark ? (v('--WDS-green-450') || '#21c063') : (v('--WDS-green-500') || '#1daa61');
+    let accent = v('--WDS-accent') || v('--input-border-active') || fallbackGreen;
+    let a = parseCssColor(accent);
+    if (!a || Math.max(a[0], a[1], a[2]) - Math.min(a[0], a[1], a[2]) < 40) {
+      accent = fallbackGreen;
+      a = parseCssColor(accent) || [33, 192, 99];
+    }
+    return {
+      isDark,
+      vars: {
+        '--druppy-bg-deep': app,
+        '--druppy-bg': app,
+        '--druppy-surface': navbar,
+        '--druppy-surface-2': v('--incoming-background') || navbar,
+        '--druppy-surface-3': v('--incoming-background') || navbar,
+        '--druppy-border': `rgba(${t}, 0.10)`,
+        '--druppy-border-2': `rgba(${t}, 0.15)`,
+        '--druppy-border-3': `rgba(${t}, 0.22)`,
+        '--druppy-text': primary,
+        '--druppy-text-2': `rgba(${t}, 0.82)`,
+        '--druppy-muted': v('--secondary') || `rgba(${t}, 0.6)`,
+        '--druppy-accent': accent,
+        '--druppy-accent-rgb': `${a[0]}, ${a[1]}, ${a[2]}`,
+        '--druppy-accent-light': v('--WDS-green-400') || accent,
+        '--druppy-accent-strong': v(isDark ? '--WDS-green-500' : '--WDS-green-600') || accent
+      }
+    };
+  }
+
+  function applyColorTheme() {
+    const root = document.documentElement;
+    root.setAttribute('data-druppy-theme', colorTheme);
+    const palette = colorTheme === 'wa-system' && document.body ? readWhatsAppPalette() : null;
+    if (palette) {
+      for (const [k, val] of Object.entries(palette.vars)) root.style.setProperty(k, val);
+      root.setAttribute('data-druppy-mode', palette.isDark ? 'dark' : 'light');
+      return;
+    }
+    WA_LIVE_VARS.forEach(k => root.style.removeProperty(k));
+    let isDark;
+    if (colorTheme === 'wa-light' || colorTheme === 'glass') isDark = false;
+    else if (colorTheme === 'wa-system') isDark = !document.body || document.body.classList.contains('dark'); // cadangan WhatsApp lama
+    else isDark = true;
+    root.setAttribute('data-druppy-mode', isDark ? 'dark' : 'light');
+  }
+
+  function setColorTheme(themeId) {
+    const theme = COLOR_THEMES.find(t => t.id === themeId);
+    if (!theme) return;
+    colorTheme = theme.id;
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.set({ druppy_theme: colorTheme });
+    } else {
+      try { localStorage.setItem('druppy_theme', colorTheme); } catch (e) {}
+    }
+    applyColorTheme();
+    document.querySelectorAll('.druppy-dash-theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === colorTheme));
+    const hint = document.getElementById('druppy-dash-theme-hint');
+    if (hint) hint.textContent = theme.hint;
+    showToast(`Tema ${theme.label} aktif`);
+  }
 
   // Ping page bridge to check WPP ready state
   window.postMessage({ type: 'DRUPPY_CHECK_READY' }, '*');
@@ -91,7 +198,7 @@
 
     if (event.data.type === 'DRUPPY_NATIVE_SEND_RESULT') {
       if (event.data.success) {
-        showToast('Stiker terkirim!');
+        showToast(event.data.message || 'Stiker terkirim!', event.data.message && /tanpa suara/.test(event.data.message) ? 5000 : 2500);
       } else {
         showToast(event.data.error || 'Gagal mengirim stiker.');
       }
@@ -103,7 +210,7 @@
     return new Promise((resolve) => {
       if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
         chrome.storage.local.get(
-          ['druppy_custom_packs', 'druppy_active_pack', 'druppy_view_mode', 'druppy_dash_fullscreen'],
+          ['druppy_custom_packs', 'druppy_active_pack', 'druppy_view_mode', 'druppy_dash_fullscreen', 'druppy_theme'],
           (res) => {
             const customPacks = res.druppy_custom_packs || [];
             packs = [BUILTIN_PACK, ...customPacks];
@@ -114,6 +221,10 @@
             }
             if (res.druppy_view_mode === 'sidebar' || res.druppy_view_mode === 'popup') {
               viewMode = res.druppy_view_mode;
+            }
+            const savedTheme = LEGACY_THEMES[res.druppy_theme] || res.druppy_theme;
+            if (COLOR_THEMES.some(t => t.id === savedTheme)) {
+              colorTheme = savedTheme;
             }
             if (typeof res.druppy_dash_fullscreen === 'boolean') {
               isDashFullscreen = res.druppy_dash_fullscreen;
@@ -255,7 +366,14 @@
     }
 
     const chatName = getActiveChatName() || 'WhatsApp';
-    showToast(`Mengirim stiker ke ${chatName}...`);
+    if (sticker.lottie) {
+      // Stiker resmi WhatsApp (Lottie/3D): kirim ulang media aslinya lewat jalur stiker WhatsApp
+      showToast(`Mengirim stiker 3D ke ${chatName}...`);
+      window.postMessage({ type: 'DRUPPY_SEND_LOTTIE_STICKER', lottieRef: sticker.lottie }, '*');
+      return;
+    }
+
+    showToast(sticker.audio ? `Mengirim stiker bersuara ke ${chatName}...` : `Mengirim stiker ke ${chatName}...`);
 
     try {
       const imgUrl = sticker.file
@@ -269,7 +387,9 @@
       window.postMessage({
         type: 'DRUPPY_SEND_STICKER_NATIVE',
         dataUrl: base64Data,
-        fileName: sticker.name || 'sticker'
+        fileName: sticker.name || 'sticker',
+        audioDataUrl: sticker.audio ? sticker.audio.dataUrl : null,
+        audioDuration: sticker.audio ? sticker.audio.duration : 0
       }, '*');
 
     } catch (err) {
@@ -539,6 +659,165 @@
     return convertStaticImageToStickerWebP(fileOrDataUrl);
   }
 
+  // --- STIKER BERSUARA: AUDIO -> OGG OPUS ---
+  // WhatsApp memutar suara stiker dari file Ogg Opus terpisah. Audio apa pun (mp3, m4a, wav, ogg,
+  // video, rekaman mic) didekode browser, dijadikan mono 48kHz, di-encode Opus pakai WebCodecs,
+  // lalu dibungkus container Ogg secara manual (browser tidak bisa merekam langsung ke Ogg).
+  const STICKER_AUDIO_RATE = 48000;
+  const STICKER_AUDIO_MAX_SEC = 10;
+  const STICKER_AUDIO_BITRATE = 32000;
+
+  const OGG_CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let r = i << 24;
+      for (let k = 0; k < 8; k++) r = (r & 0x80000000) ? ((r << 1) ^ 0x04c11db7) : (r << 1);
+      t[i] = r >>> 0;
+    }
+    return t;
+  })();
+
+  function oggPage(packets, granule, serial, seq, flags) {
+    const lacing = [];
+    for (const p of packets) {
+      let n = p.length;
+      while (n >= 255) { lacing.push(255); n -= 255; }
+      lacing.push(n);
+    }
+    const dataLen = packets.reduce((s, p) => s + p.length, 0);
+    const page = new Uint8Array(27 + lacing.length + dataLen);
+    const dv = new DataView(page.buffer);
+    page.set([0x4f, 0x67, 0x67, 0x53], 0); // "OggS"
+    page[5] = flags;
+    dv.setUint32(6, granule % 0x100000000, true);
+    dv.setUint32(10, Math.floor(granule / 0x100000000), true);
+    dv.setUint32(14, serial, true);
+    dv.setUint32(18, seq, true);
+    page[26] = lacing.length;
+    page.set(lacing, 27);
+    let o = 27 + lacing.length;
+    for (const p of packets) { page.set(p, o); o += p.length; }
+    let crc = 0;
+    for (let i = 0; i < page.length; i++) crc = ((crc << 8) ^ OGG_CRC_TABLE[((crc >>> 24) ^ page[i]) & 0xff]) >>> 0;
+    dv.setUint32(22, crc, true);
+    return page;
+  }
+
+  function buildOggOpus(packets, preSkip, totalSamples) {
+    const serial = (Math.random() * 0xffffffff) >>> 0;
+    const head = new Uint8Array(19);
+    head.set([0x4f, 0x70, 0x75, 0x73, 0x48, 0x65, 0x61, 0x64], 0); // "OpusHead"
+    head[8] = 1;  // versi
+    head[9] = 1;  // mono
+    new DataView(head.buffer).setUint16(10, preSkip, true);
+    new DataView(head.buffer).setUint32(12, STICKER_AUDIO_RATE, true);
+    const vendor = new TextEncoder().encode('WhatsappReextended');
+    const tags = new Uint8Array(8 + 4 + vendor.length + 4);
+    tags.set(new TextEncoder().encode('OpusTags'), 0);
+    new DataView(tags.buffer).setUint32(8, vendor.length, true);
+    tags.set(vendor, 12);
+
+    const pages = [oggPage([head], 0, serial, 0, 0x02), oggPage([tags], 0, serial, 1, 0)];
+    let seq = 2, granule = preSkip, i = 0;
+    const end = preSkip + totalSamples;
+    while (i < packets.length) {
+      const group = [];
+      let segs = 0;
+      while (i < packets.length && group.length < 50) {
+        const need = Math.floor(packets[i].data.length / 255) + 1;
+        if (segs + need > 255) break;
+        segs += need;
+        granule += packets[i].samples;
+        group.push(packets[i].data);
+        i++;
+      }
+      const last = i >= packets.length;
+      pages.push(oggPage(group, last ? Math.min(granule, end) : granule, serial, seq++, last ? 0x04 : 0));
+    }
+    const out = new Uint8Array(pages.reduce((s, p) => s + p.length, 0));
+    let o = 0;
+    for (const p of pages) { out.set(p, o); o += p.length; }
+    return out;
+  }
+
+  // Mengembalikan { dataUrl, duration } berisi Ogg Opus mono 48kHz (maks 10 detik)
+  async function convertAudioToStickerOpus(blob) {
+    if (typeof AudioEncoder === 'undefined') throw new Error('Browser tidak mendukung encode Opus (WebCodecs)');
+    const support = await AudioEncoder.isConfigSupported({
+      codec: 'opus', sampleRate: STICKER_AUDIO_RATE, numberOfChannels: 1, bitrate: STICKER_AUDIO_BITRATE
+    });
+    if (!support.supported) throw new Error('Browser tidak mendukung encode Opus');
+
+    // OfflineAudioContext 48kHz otomatis me-resample hasil decode ke 48kHz
+    const ctx = new OfflineAudioContext(1, 1, STICKER_AUDIO_RATE);
+    let decoded;
+    try {
+      decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+    } catch (e) {
+      throw new Error('Format audio tidak dikenali. Coba mp3, m4a, ogg, atau wav.');
+    }
+
+    const maxSamples = STICKER_AUDIO_RATE * STICKER_AUDIO_MAX_SEC;
+    const total = Math.min(decoded.length, maxSamples);
+    if (total < STICKER_AUDIO_RATE * 0.1) throw new Error('Audio terlalu pendek');
+    const mono = new Float32Array(total);
+    for (let c = 0; c < decoded.numberOfChannels; c++) {
+      const ch = decoded.getChannelData(c);
+      for (let i = 0; i < total; i++) mono[i] += ch[i] / decoded.numberOfChannels;
+    }
+    if (decoded.length > maxSamples) {
+      // Fade-out singkat supaya potongan di detik ke-10 tidak "klik"
+      const fade = Math.min(total, STICKER_AUDIO_RATE / 20);
+      for (let i = 0; i < fade; i++) mono[total - 1 - i] *= i / fade;
+    }
+
+    const packets = [];
+    let preSkip = 312; // delay standar encoder libopus pada 48kHz
+    let encodeError = null;
+    const encoder = new AudioEncoder({
+      output: (chunk, meta) => {
+        const data = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(data);
+        packets.push({ data, samples: chunk.duration ? Math.round(chunk.duration * STICKER_AUDIO_RATE / 1e6) : 960 });
+        const desc = meta && meta.decoderConfig && meta.decoderConfig.description;
+        if (desc) {
+          const d = new Uint8Array(desc instanceof ArrayBuffer ? desc : desc.buffer);
+          if (d.length >= 12 && String.fromCharCode(...d.subarray(0, 8)) === 'OpusHead') preSkip = d[10] | (d[11] << 8);
+        }
+      },
+      error: (e) => { encodeError = e; }
+    });
+    encoder.configure({ codec: 'opus', sampleRate: STICKER_AUDIO_RATE, numberOfChannels: 1, bitrate: STICKER_AUDIO_BITRATE });
+
+    // Tambah hening di akhir agar delay encoder tidak memotong ujung suara
+    const padded = new Float32Array(total + 960 * 2);
+    padded.set(mono);
+    const step = 4800;
+    for (let i = 0; i < padded.length; i += step) {
+      const frames = Math.min(step, padded.length - i);
+      const audioData = new AudioData({
+        format: 'f32-planar',
+        sampleRate: STICKER_AUDIO_RATE,
+        numberOfFrames: frames,
+        numberOfChannels: 1,
+        timestamp: Math.round(i / STICKER_AUDIO_RATE * 1e6),
+        data: padded.slice(i, i + frames)
+      });
+      encoder.encode(audioData);
+      audioData.close();
+    }
+    await encoder.flush();
+    encoder.close();
+    if (encodeError) throw encodeError;
+    if (!packets.length) throw new Error('Gagal meng-encode audio');
+
+    const ogg = buildOggOpus(packets, preSkip, total);
+    return {
+      dataUrl: await bytesToDataUrl(ogg, 'audio/ogg'),
+      duration: Math.round((total / STICKER_AUDIO_RATE) * 10) / 10
+    };
+  }
+
   // =========================================================================
   // 1. CHAT FOOTER BUTTON INJECTION (Anti-Stacking & Perfectly Aligned)
   // =========================================================================
@@ -595,7 +874,6 @@
     while (curr && curr !== footer) {
       curr.style.setProperty('flex-wrap', 'nowrap', 'important');
       curr.style.setProperty('flex-direction', 'row', 'important');
-      curr.style.setProperty('align-items', 'center', 'important');
       curr = curr.parentElement;
     }
 
@@ -615,8 +893,7 @@
     panel.innerHTML = `
       <div class="druppy-header">
         <div class="druppy-header-title">
-          <img src="${LOGO_URL}" class="druppy-header-logo-img" alt="WhatsappReextended" />
-          <span>WhatsappReextended</span>
+          <img src="${LOGO_URL}" class="druppy-header-logo-img" alt="WhatsappReextended" title="WhatsappReextended" />
           <span class="druppy-header-badge" id="druppy-panel-mode-badge">${viewMode === 'sidebar' ? 'Sidebar' : 'Popup'}</span>
         </div>
         <div class="druppy-header-actions">
@@ -825,6 +1102,22 @@
     container.appendChild(addTab);
   }
 
+  function createSoundBadge() {
+    const badge = document.createElement('span');
+    badge.className = 'druppy-sound-badge';
+    badge.title = 'Stiker bersuara';
+    badge.innerHTML = ICONS.sound;
+    return badge;
+  }
+
+  function createLottieBadge() {
+    const badge = document.createElement('span');
+    badge.className = 'druppy-lottie-badge';
+    badge.title = 'Stiker 3D resmi WhatsApp (Lottie)';
+    badge.textContent = '3D';
+    return badge;
+  }
+
   function renderPopoverBody() {
     const body = document.getElementById('druppy-popover-body');
     const infoSpan = document.getElementById('druppy-popover-info');
@@ -867,6 +1160,8 @@
       img.alt = sticker.name || 'Stiker';
       img.loading = 'lazy';
       item.appendChild(img);
+      if (sticker.audio) item.appendChild(createSoundBadge());
+      if (sticker.lottie) item.appendChild(createLottieBadge());
 
       item.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -986,6 +1281,19 @@
               <div class="druppy-dash-settings-hint" id="druppy-dash-mode-hint">
                 ${viewMode === 'sidebar' ? 'Panel stiker muncul di sisi kanan layar' : 'Panel stiker melayang di atas bar chat'}
               </div>
+
+              <div class="druppy-dash-settings-title druppy-dash-theme-title">Tema Warna</div>
+              <div class="druppy-dash-theme-options">
+                ${COLOR_THEMES.map(t => `
+                  <button type="button" class="druppy-dash-theme-btn ${colorTheme === t.id ? 'active' : ''}" data-theme="${t.id}" title="${t.hint}">
+                    <span class="druppy-theme-swatch" style="background:${t.swatch}"></span>
+                    <span>${t.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="druppy-dash-settings-hint" id="druppy-dash-theme-hint">
+                ${(COLOR_THEMES.find(t => t.id === colorTheme) || COLOR_THEMES[0]).hint}
+              </div>
             </div>
           </div>
 
@@ -1008,6 +1316,11 @@
 
     overlay.querySelector('#druppy-dash-toggle-fullscreen').addEventListener('click', toggleDashFullscreen);
     overlay.querySelector('#druppy-dash-btn-new-pack').addEventListener('click', handleCreateNewPack);
+
+    // Tema warna
+    overlay.querySelectorAll('.druppy-dash-theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => setColorTheme(btn.dataset.theme));
+    });
 
     // Mode buttons in settings card
     overlay.querySelectorAll('.druppy-dash-mode-btn').forEach(btn => {
@@ -1123,13 +1436,13 @@
         <div class="druppy-dash-pack-title">${currentPack.name}</div>
         <div class="druppy-dash-pack-meta">${stickers.length} stiker • ${currentPack.builtin ? 'Paket Bawaan (Read-only)' : 'Paket Kustom Pribadi'}</div>
       </div>
-      <div style="display:flex; gap:8px;">
+      <div class="druppy-dash-main-actions">
         ${!currentPack.builtin ? `
           <button class="druppy-btn-action" id="druppy-dash-btn-rename">${ICONS.edit} Ganti Nama</button>
           <button class="druppy-btn-action" id="druppy-dash-btn-delete" style="color:#ef4444; border-color:rgba(239,68,68,0.3);">${ICONS.trash} Hapus Paket</button>
         ` : ''}
         <button class="druppy-btn-action" id="druppy-dash-btn-crop-new" title="Upload gambar dan crop jadi stiker">${ICONS.crop} Crop Gambar Baru</button>
-        <button class="druppy-btn-action" id="druppy-dash-btn-upload" style="background:#202c33; border-color:#f97316; color:#f97316;">${ICONS.plus} Tambah Stiker</button>
+        <button class="druppy-btn-action" id="druppy-dash-btn-upload" style="background:var(--druppy-surface-2); border-color:var(--druppy-accent); color:var(--druppy-accent);">${ICONS.plus} Tambah Stiker</button>
       </div>
     `;
     main.appendChild(header);
@@ -1229,6 +1542,8 @@
         img.alt = sticker.name || 'Stiker';
         img.loading = 'lazy';
         card.appendChild(img);
+        if (sticker.audio) card.appendChild(createSoundBadge());
+        if (sticker.lottie) card.appendChild(createLottieBadge());
 
         // Delete badge button for quick removal
         if (!currentPack.builtin) {
@@ -1382,8 +1697,28 @@
             </div>
 
             <div class="druppy-detail-tags">
-              <span class="druppy-detail-tag">Ultra HD WebP</span>
+              ${sticker.lottie ? '' : '<span class="druppy-detail-tag">Ultra HD WebP</span>'}
               <span class="druppy-detail-tag status-ready">Siap Kirim</span>
+              <span class="druppy-detail-tag status-sound" id="druppy-detail-sound-tag" ${sticker.audio ? '' : 'hidden'}>${ICONS.sound} Bersuara</span>
+              ${sticker.lottie ? '<span class="druppy-detail-tag status-lottie">3D Lottie Resmi</span>' : ''}
+              ${sticker.lottie && sticker.lottie.hasEffect ? '<span class="druppy-detail-tag status-lottie" title="Saat diketuk, stiker menampilkan animasi layar penuh">Efek layar penuh</span>' : ''}
+            </div>
+
+            <!-- STIKER BERSUARA -->
+            <div class="druppy-sound-section">
+              <div class="druppy-sound-title">${ICONS.sound}<span>Suara Stiker</span><span class="druppy-sound-limit">maks ${STICKER_AUDIO_MAX_SEC} detik</span></div>
+              ${sticker.lottie ? `
+                <div class="druppy-sound-hint">Ini stiker resmi WhatsApp (Lottie/3D) dan dikirim persis seperti aslinya, jadi tidak bisa ditambah suara. Pakai "Crop &amp; Edit" untuk menjadikannya stiker gambar biasa.</div>
+              ` : currentPack.builtin ? `
+                <div class="druppy-sound-hint">Paket bawaan tidak bisa diubah. Klik "Duplikat &amp; Crop" untuk menyalin stiker ini ke paket kustom, lalu tambahkan suara.</div>
+              ` : `
+                <div id="druppy-sound-current"></div>
+                <div class="druppy-sound-actions">
+                  <button class="druppy-btn-action" id="druppy-sound-upload">${ICONS.music} Upload Audio</button>
+                  <button class="druppy-btn-action" id="druppy-sound-record">${ICONS.mic} <span>Rekam</span></button>
+                </div>
+                <input type="file" id="druppy-sound-file" accept="audio/*,video/mp4,video/webm" hidden />
+              `}
             </div>
           </div>
         </div>
@@ -1413,7 +1748,9 @@
 
     overlay.classList.add('show');
 
+    let stopSoundRecording = () => {};
     const closeDetail = () => {
+      stopSoundRecording(true);
       overlay.classList.remove('show');
     };
 
@@ -1503,6 +1840,109 @@
       });
     }
 
+    // Stiker Bersuara: upload / rekam / putar / hapus
+    const soundCurrent = overlay.querySelector('#druppy-sound-current');
+    if (soundCurrent) {
+      const soundTag = overlay.querySelector('#druppy-detail-sound-tag');
+      const uploadBtn = overlay.querySelector('#druppy-sound-upload');
+      const recordBtn = overlay.querySelector('#druppy-sound-record');
+      const fileInput = overlay.querySelector('#druppy-sound-file');
+
+      const renderSound = () => {
+        soundTag.hidden = !sticker.audio;
+        if (!sticker.audio) {
+          soundCurrent.innerHTML = '<div class="druppy-sound-hint">Belum ada suara. Penerima bisa mengetuk stiker untuk memutar suaranya.</div>';
+          return;
+        }
+        soundCurrent.innerHTML = `
+          <div class="druppy-sound-player">
+            <audio controls preload="metadata" src="${sticker.audio.dataUrl}"></audio>
+            <span class="druppy-sound-duration">${sticker.audio.duration}s</span>
+            <button class="druppy-btn-action druppy-sound-remove" id="druppy-sound-remove" title="Hapus suara">${ICONS.trash}</button>
+          </div>`;
+        soundCurrent.querySelector('#druppy-sound-remove').addEventListener('click', async () => {
+          delete sticker.audio;
+          await saveCustomPacksToStorage();
+          renderSound();
+          renderDashboard();
+          renderPopover();
+          showToast('Suara stiker dihapus');
+        });
+      };
+
+      const applyAudio = async (blob) => {
+        uploadBtn.disabled = true;
+        recordBtn.disabled = true;
+        showToast('Memproses suara ke Ogg Opus...');
+        try {
+          sticker.audio = await convertAudioToStickerOpus(blob);
+          await saveCustomPacksToStorage();
+          renderSound();
+          renderDashboard();
+          renderPopover();
+          showToast(`Suara ${sticker.audio.duration} detik ditambahkan!`);
+        } catch (err) {
+          console.error('[WhatsappReextended] Gagal memproses suara:', err);
+          showToast('Gagal memproses suara: ' + (err.message || err), 4000);
+        } finally {
+          uploadBtn.disabled = false;
+          recordBtn.disabled = false;
+        }
+      };
+
+      uploadBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        const f = fileInput.files && fileInput.files[0];
+        fileInput.value = '';
+        if (f) applyAudio(f);
+      });
+
+      let recorder = null;
+      let recordTimer = null;
+      const recordLabel = recordBtn.querySelector('span');
+      stopSoundRecording = (discard) => {
+        if (!recorder) return;
+        if (discard) recorder.discard = true;
+        if (recorder.state !== 'inactive') recorder.stop();
+      };
+
+      recordBtn.addEventListener('click', async () => {
+        if (recorder) { stopSoundRecording(false); return; }
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (err) {
+          showToast('Izin mikrofon ditolak atau mic tidak tersedia', 4000);
+          return;
+        }
+        const chunks = [];
+        recorder = new MediaRecorder(stream);
+        recorder.addEventListener('dataavailable', (e) => { if (e.data.size) chunks.push(e.data); });
+        recorder.addEventListener('stop', () => {
+          const rec = recorder;
+          recorder = null;
+          clearInterval(recordTimer);
+          stream.getTracks().forEach(t => t.stop());
+          recordBtn.classList.remove('recording');
+          recordLabel.textContent = 'Rekam';
+          uploadBtn.disabled = false;
+          if (!rec.discard && chunks.length) applyAudio(new Blob(chunks, { type: rec.mimeType }));
+        });
+        recorder.start();
+        uploadBtn.disabled = true;
+        recordBtn.classList.add('recording');
+        let left = STICKER_AUDIO_MAX_SEC;
+        recordLabel.textContent = `Stop (${left})`;
+        recordTimer = setInterval(() => {
+          left--;
+          recordLabel.textContent = `Stop (${left})`;
+          if (left <= 0) stopSoundRecording(false);
+        }, 1000);
+      });
+
+      renderSound();
+    }
+
     // Send to Chat
     overlay.querySelector('#druppy-detail-btn-send').addEventListener('click', async () => {
       await sendSticker(sticker);
@@ -1559,7 +1999,7 @@
 
         <div class="druppy-crop-toolbar">
           <div class="druppy-crop-toolgroup">
-            <span style="font-size:11px; color:#8696a0; font-weight:600; text-transform:uppercase;">Rasio:</span>
+            <span style="font-size:11px; color:var(--druppy-muted); font-weight:600; text-transform:uppercase;">Rasio:</span>
             <button type="button" class="druppy-crop-btn active" id="druppy-crop-ratio-1">1:1 Kotak (WA)</button>
             <button type="button" class="druppy-crop-btn" id="druppy-crop-ratio-free">Bebas</button>
           </div>
@@ -1884,6 +2324,8 @@
         if (isExistingSticker && !currentPack.builtin) {
           stickerOrFile.dataUrl = webpDataUrl;
           stickerOrFile.file = undefined;
+          // Hasil crop adalah gambar biasa; stiker Lottie (3D) berubah jadi stiker WebP
+          delete stickerOrFile.lottie;
           showToast('Stiker berhasil di-crop & disimpan!');
         } else {
           targetPack.stickers.push({
@@ -1910,15 +2352,28 @@
   // 7. CONTEXT MENU "TITIK 3" - TAMBAH KE WHATSAPP REEXTENDED
   // =========================================================================
   let lastTargetSticker = null;
+  let lastTargetEl = null; // elemen yang terakhir diklik/menu dibuka (untuk stiker tanpa <img>, mis. Lottie)
+
+  // Stiker berurutan digabung WhatsApp dalam satu baris (data-id "grouped-sticker--..."),
+  // jadi ambil gambar yang paling dekat dengan elemen yang diklik, bukan gambar pertama di baris.
+  function findNearestStickerImg(fromEl, boundary) {
+    for (let c = fromEl; c; c = c.parentElement) {
+      const img = c.querySelector('img[src*="blob:"], img[src*="data:"]');
+      if (img) return img;
+      if (c === boundary) break;
+    }
+    return boundary ? boundary.querySelector('img') : null;
+  }
 
   // Track user interactions on message "titik 3" / chevron / right click
   document.addEventListener('mousedown', (e) => {
     // 1. User clicked message menu trigger ("titik 3" / chevron down)
-    const menuBtn = e.target.closest('[data-icon="down-context"], [data-icon="chevron-down"], [data-icon="down"], [aria-haspopup="true"], [role="button"]');
+    const menuBtn = e.target.closest('[aria-label="Buka opsi pesan"], [aria-label="Open message options"], [data-icon="down-context"], [data-icon="chevron-down"], [data-icon="down"], [aria-haspopup="true"], [role="button"]');
     if (menuBtn) {
       const msg = menuBtn.closest('div[data-id], [role="row"], div[class*="message"]');
       if (msg) {
-        lastTargetSticker = msg.querySelector('img[src*="blob:"], img[src*="data:"], img');
+        lastTargetSticker = findNearestStickerImg(menuBtn, msg);
+        lastTargetEl = menuBtn;
       }
     }
 
@@ -1926,13 +2381,15 @@
     const clickedImg = e.target.closest('img');
     if (clickedImg && (clickedImg.src.includes('blob:') || clickedImg.src.includes('data:'))) {
       lastTargetSticker = clickedImg;
+      lastTargetEl = clickedImg;
     }
   }, true);
 
   document.addEventListener('contextmenu', (e) => {
     const msg = e.target.closest('div[data-id], [role="row"], div[class*="message"]');
     if (msg) {
-      lastTargetSticker = msg.querySelector('img[src*="blob:"], img[src*="data:"], img');
+      lastTargetSticker = findNearestStickerImg(e.target, msg);
+      lastTargetEl = e.target;
     } else if (e.target instanceof HTMLImageElement) {
       lastTargetSticker = e.target;
     }
@@ -1984,9 +2441,86 @@
     return null;
   }
 
-  async function handleAddStickerFromMessage() {
+  // Ambil data stiker dari pesan sumber (suara stiker bersuara & referensi Lottie/3D).
+  // Content script tidak bisa membaca data React WhatsApp, jadi elemen ditandai atribut lalu
+  // page_bridge (main world) yang mencari datanya.
+  function requestStickerInfoFromBridge(elements, timeoutMs = 20000) {
+    const token = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const targets = elements.filter(Boolean);
+    targets.forEach(el => el.setAttribute('data-druppy-probe', token));
+    return new Promise((resolve) => {
+      const finish = (result) => {
+        clearTimeout(timer);
+        window.removeEventListener('message', onMsg);
+        targets.forEach(el => el.removeAttribute('data-druppy-probe'));
+        resolve(result);
+      };
+      const onMsg = (e) => {
+        if (e.source !== window || !e.data || e.data.type !== 'DRUPPY_STICKER_INFO_RESULT' || e.data.token !== token) return;
+        finish(e.data);
+      };
+      const timer = setTimeout(() => finish({ found: false, audio: null, lottie: null, error: 'timeout' }), timeoutMs);
+      window.addEventListener('message', onMsg);
+      window.postMessage({ type: 'DRUPPY_GET_STICKER_INFO', token }, '*');
+    });
+  }
+
+  // Ubah audio dari bridge ke format simpan { dataUrl, duration } (Ogg Opus)
+  async function normalizeBridgeAudio(audio) {
+    const blob = await (await fetch(audio.dataUrl)).blob();
+    if (blob.size < 64) return null;
+    // Ogg Opus dipakai apa adanya; format lain (mis. m4a dari iPhone) di-encode ulang ke Ogg Opus
+    if (/ogg/i.test(audio.mimetype || '')) {
+      let duration = audio.duration;
+      try {
+        const decoded = await new OfflineAudioContext(1, 1, STICKER_AUDIO_RATE).decodeAudioData(await blob.arrayBuffer());
+        duration = Math.round(decoded.duration * 10) / 10;
+      } catch (e) {}
+      return { dataUrl: audio.dataUrl, duration: duration || 1 };
+    }
+    return convertAudioToStickerOpus(blob);
+  }
+
+  function getOrCreateTargetPack() {
+    let targetPack = packs.find(p => p.id === activePackId && !p.builtin) || packs.find(p => !p.builtin);
+    if (!targetPack) {
+      targetPack = { id: 'pack-' + Date.now(), name: 'Stiker Tersimpan', builtin: false, stickers: [] };
+      packs.push(targetPack);
+      activePackId = targetPack.id;
+    }
+    return targetPack;
+  }
+
+  async function handleAddStickerFromMessage(extraProbeEl) {
     showToast('Mengambil stiker dari pesan...');
     let img = lastTargetSticker;
+
+    // 1. Tanya bridge dulu memakai elemen yang benar-benar diklik: stiker Lottie (3D) tidak punya
+    //    <img>, dan stiker bersuara perlu data pesannya.
+    let info = await requestStickerInfoFromBridge([img, extraProbeEl, lastTargetEl]);
+
+    try {
+      if (info.lottie && info.lottie.ref) {
+        const targetPack = getOrCreateTargetPack();
+        const newSticker = {
+          id: 'stk-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
+          name: 'Stiker 3D ' + (targetPack.stickers.length + 1),
+          dataUrl: info.lottie.preview || (img ? await extractDataUrlFromImg(img).catch(() => null) : null) || LOGO_URL,
+          lottie: info.lottie.ref
+        };
+        targetPack.stickers.push(newSticker);
+        await saveCustomPacksToStorage();
+        renderDashboard();
+        renderPopover();
+        showToast(`Stiker 3D (Lottie) disimpan ke "${targetPack.name}"!`);
+        openStickerDetailModal(newSticker, targetPack);
+        return;
+      }
+    } catch (err) {
+      console.error('[WhatsappReextended] Error saving Lottie sticker:', err);
+      showToast('Gagal menyimpan stiker 3D: ' + err.message);
+      return;
+    }
 
     // Fallback 1: check active message row with open dropdown
     if (!img) {
@@ -2022,6 +2556,9 @@
       return;
     }
 
+    // Gambar ditemukan lewat cara cadangan: tanya ulang bridge untuk data stiker gambar itu
+    if (!info.found) info = await requestStickerInfoFromBridge([img]);
+
     try {
       const rawDataUrl = await extractDataUrlFromImg(img);
       if (!rawDataUrl) {
@@ -2029,37 +2566,40 @@
         return;
       }
 
-      // Convert to 512x512 WebP sticker format
-      const webpDataUrl = await convertImageToStickerWebP(rawDataUrl);
+      // Convert to 512x512 WebP sticker format (+ suaranya kalau stiker bersuara)
+      let soundFailed = !!info.error;
+      const [webpDataUrl, audio] = await Promise.all([
+        convertImageToStickerWebP(rawDataUrl),
+        info.audio
+          ? normalizeBridgeAudio(info.audio).catch((e) => {
+              console.warn('[WhatsappReextended] Gagal memproses suara stiker:', e);
+              soundFailed = true;
+              return null;
+            })
+          : Promise.resolve(null)
+      ]);
+      if (info.audio && !audio) soundFailed = true;
 
-      // Target pack (active custom pack or first custom pack, or create new)
-      let targetPack = packs.find(p => p.id === activePackId && !p.builtin);
-      if (!targetPack) {
-        targetPack = packs.find(p => !p.builtin);
-      }
-      if (!targetPack) {
-        targetPack = {
-          id: 'pack-' + Date.now(),
-          name: 'Stiker Tersimpan',
-          builtin: false,
-          stickers: []
-        };
-        packs.push(targetPack);
-        activePackId = targetPack.id;
-      }
-
+      const targetPack = getOrCreateTargetPack();
       const newSticker = {
         id: 'stk-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
         name: 'Stiker ' + (targetPack.stickers.length + 1),
         dataUrl: webpDataUrl
       };
+      if (audio) newSticker.audio = audio;
 
       targetPack.stickers.push(newSticker);
       await saveCustomPacksToStorage();
       renderDashboard();
       renderPopover();
 
-      showToast(`Stiker disimpan ke "${targetPack.name}"!`);
+      if (audio) {
+        showToast(`Stiker bersuara disimpan ke "${targetPack.name}"!`);
+      } else if (soundFailed) {
+        showToast(`Stiker disimpan ke "${targetPack.name}", tapi suaranya gagal diambil`, 4500);
+      } else {
+        showToast(`Stiker disimpan ke "${targetPack.name}"!`);
+      }
 
       // Open detail modal so user can view, rename, crop, or test send
       openStickerDetailModal(newSticker, targetPack);
@@ -2070,61 +2610,14 @@
     }
   }
 
-  function checkAndInjectContextMenu() {
-    if (document.getElementById('druppy-context-add-sticker')) return;
+  // Teks item/tombol WhatsApp yang menandakan stiker (menu titik 3 & modal penampil stiker)
+  const STICKER_FAV_TEXTS = ['tambah ke favorit', 'hapus dari favorit', 'add to favorites', 'remove from favorites'];
+  const STICKER_MENU_TEXTS = STICKER_FAV_TEXTS.concat(['salin gambar stiker', 'copy sticker image', 'lihat paket', 'view sticker pack', 'view pack']);
+  const normText = (el) => (el.textContent || '').trim().toLowerCase();
+  const isVisible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 
-    // Search for matching menu items in the active WhatsApp dropdown menu ("titik 3")
-    const allEls = Array.from(document.querySelectorAll('div[role="button"], li, div[data-animate-dropdown-item="true"], div'));
-    let anchorNode = null;
-
-    // STRICT CHECK: ONLY match if this menu specifically contains sticker actions!
-    // Never inject into text messages, audio messages, document menus, or chat headers!
-    for (const el of allEls) {
-      if (el.children.length > 3) continue;
-      const t = (el.textContent || '').trim().toLowerCase();
-      if (t === 'salin gambar stiker' || 
-          t === 'copy sticker image' || 
-          t === 'tambah ke favorit' || 
-          t === 'hapus dari favorit' ||
-          t === 'add to favorites' || 
-          t === 'remove from favorites') {
-        anchorNode = el;
-        break;
-      }
-    }
-
-    // If it is NOT a sticker menu (e.g. text message menu), DO NOT INJECT ANYTHING!
-    if (!anchorNode) return;
-
-    // Find the item row wrapper inside the menu list container
-    let itemWrapper = anchorNode.closest('div[data-animate-dropdown-item="true"]') || anchorNode.closest('li');
-    if (!itemWrapper) {
-      let curr = anchorNode;
-      while (curr && curr.parentElement && curr.parentElement !== document.body) {
-        if (curr.parentElement.children.length >= 3) {
-          itemWrapper = curr;
-          break;
-        }
-        curr = curr.parentElement;
-      }
-    }
-
-    if (!itemWrapper || !itemWrapper.parentElement) return;
-    const menuList = itemWrapper.parentElement;
-    if (menuList.querySelector('#druppy-context-add-sticker')) return;
-
-    // Build the menu item for the 3-dots dropdown menu (ONLY on stickers!)
-    const newItem = document.createElement(itemWrapper.tagName.toLowerCase() === 'li' ? 'li' : 'div');
-    newItem.id = 'druppy-context-add-sticker';
-    newItem.className = `${itemWrapper.className} druppy-context-item-wrapper`;
-    newItem.setAttribute('role', 'button');
-    newItem.setAttribute('tabindex', '-1');
-    newItem.style.setProperty('opacity', '1', 'important');
-    newItem.style.setProperty('transform', 'none', 'important');
-    newItem.style.setProperty('visibility', 'visible', 'important');
-    newItem.style.setProperty('display', 'block', 'important');
-
-    newItem.innerHTML = `
+  function buildMenuItemContent() {
+    return `
       <div class="druppy-context-menu-item">
         <div class="druppy-context-menu-inner">
           <img src="${LOGO_URL}" class="druppy-context-menu-icon" alt="WhatsappReextended" />
@@ -2132,30 +2625,67 @@
         </div>
       </div>
     `;
+  }
 
-    newItem.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-      await handleAddStickerFromMessage();
-      lastTargetSticker = null;
-      // Dismiss context menu
-      document.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-    });
+  // Menu titik 3 WhatsApp: <div role="menu"> berisi <button role="menuitem">. Tombol kita tidak
+  // dimasukkan ke dalam menu itu (React WhatsApp memindahkannya & tinggi menu dihitung dari item
+  // bawaan sehingga item tambahan terpotong), tapi ditempel melayang tepat di bawah/atas menu.
+  // Muncul bila menu berisi aksi stiker, atau bila menu dibuka dari pesan stiker
+  // (stiker premium/3D bisa tidak punya "Tambah ke favorit").
+  function findStickerMenu() {
+    const menu = Array.from(document.querySelectorAll('[role="menu"]')).find(isVisible);
+    if (!menu) return null;
+    const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+    if (!items.length) return null;
+    if (items.some(i => STICKER_MENU_TEXTS.includes(normText(i)))) return menu;
+    const row = lastTargetEl && lastTargetEl.isConnected ? lastTargetEl.closest('[data-id]') : null;
+    return row && row.querySelector('[data-testid="sticker-container"]') ? menu : null;
+  }
 
-    // Place it directly after "Salin gambar stiker" or "Tambah ke favorit"
-    const targetAnchorRow = Array.from(menuList.children).find(ch => {
-      const txt = (ch.textContent || '').trim().toLowerCase();
-      return txt.includes('salin gambar stiker') || 
-             txt.includes('copy sticker image') || 
-             txt.includes('tambah ke favorit') || 
-             txt.includes('add to favorites');
-    });
-
-    if (targetAnchorRow) {
-      targetAnchorRow.insertAdjacentElement('afterend', newItem);
-    } else {
-      itemWrapper.insertAdjacentElement('afterend', newItem);
+  function checkAndInjectContextMenu() {
+    const existing = document.getElementById('druppy-context-add-sticker');
+    const menu = findStickerMenu();
+    if (!menu) {
+      if (existing && !existing.__druppyBusy) existing.remove();
+      return;
     }
+
+    let item = existing;
+    if (!item) {
+      item = document.createElement('div');
+      item.id = 'druppy-context-add-sticker';
+      item.className = 'druppy-context-floating';
+      item.setAttribute('role', 'menuitem');
+      item.setAttribute('tabindex', '-1');
+      item.innerHTML = buildMenuItemContent();
+      // mousedown (bukan click): WhatsApp menutup menunya saat mousedown di luar menu
+      item.addEventListener('mousedown', async (e) => {
+        if (e.button !== 0) return;
+        e.stopPropagation();
+        e.preventDefault();
+        if (item.__druppyBusy) return;
+        item.__druppyBusy = true;
+        item.style.display = 'none';
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        try {
+          await handleAddStickerFromMessage();
+        } finally {
+          lastTargetSticker = null;
+          lastTargetEl = null;
+          item.remove();
+        }
+      });
+      document.body.appendChild(item);
+    }
+    if (item.__druppyBusy) return;
+
+    // Posisikan menempel di bawah menu (atau di atas bila tidak muat)
+    const r = menu.getBoundingClientRect();
+    const h = 44;
+    const top = r.bottom + 6 + h <= window.innerHeight ? r.bottom + 6 : Math.max(6, r.top - h - 6);
+    item.style.left = `${Math.round(r.left)}px`;
+    item.style.top = `${Math.round(top)}px`;
+    item.style.width = `${Math.round(r.width)}px`;
   }
 
   // =========================================================================
@@ -2164,22 +2694,17 @@
   function checkAndInjectNativeStickerModal() {
     if (document.getElementById('druppy-native-modal-add-btn')) return;
 
-    // Look for "Tambah ke favorit" / "Hapus dari favorit" in the sticker viewer modal
-    const allBtns = Array.from(document.querySelectorAll('button, div[role="button"]'));
-    const favBtn = allBtns.find(b => {
-      const txt = (b.textContent || '').trim().toLowerCase();
-      return txt === 'tambah ke favorit' || 
-             txt === 'hapus dari favorit' || 
-             txt === 'add to favorites' || 
-             txt === 'remove from favorites';
-    });
+    // Tombol di modal penampil stiker (bukan item menu titik 3). Stiker premium/3D bisa tidak
+    // punya "Tambah ke favorit", jadi "Lihat paket" juga dipakai sebagai patokan.
+    const allBtns = Array.from(document.querySelectorAll('button, div[role="button"]'))
+      .filter(b => !b.closest('[role="menu"]') && isVisible(b));
+    const favBtn = allBtns.find(b => STICKER_FAV_TEXTS.includes(normText(b)))
+      || allBtns.find(b => ['lihat paket', 'view sticker pack', 'view pack'].includes(normText(b)));
 
     if (!favBtn) return;
 
     const modalContainer = favBtn.closest('div[role="dialog"], div[data-animate-modal-popup="true"]') || favBtn.parentElement;
     if (!modalContainer || modalContainer.querySelector('#druppy-native-modal-add-btn')) return;
-
-    const stickerImg = modalContainer.querySelector('img[src*="blob:"], img[src*="data:"], img');
 
     const addBtn = document.createElement('button');
     addBtn.id = 'druppy-native-modal-add-btn';
@@ -2193,10 +2718,15 @@
     addBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       e.preventDefault();
-      if (stickerImg) {
-        lastTargetSticker = stickerImg;
+      // Cari gambar stiker di modal: naik beberapa tingkat dari tombol sampai ketemu gambar blob/data
+      let modalImg = null;
+      for (let c = addBtn.parentElement, lv = 0; c && !modalImg && lv < 8; c = c.parentElement, lv++) {
+        modalImg = Array.from(c.querySelectorAll('img')).find(i => /^(blob|data):/.test(i.src) && !i.closest('#druppy-native-modal-add-btn'));
       }
-      await handleAddStickerFromMessage();
+      lastTargetSticker = modalImg || null;
+      lastTargetEl = null; // jangan pakai klik lama; data stiker diambil dari modal ini
+      // Tombol ini ada di dalam modal penampil stiker WhatsApp yang menyimpan data stikernya
+      await handleAddStickerFromMessage(addBtn.parentElement);
     });
 
     const parent = favBtn.parentElement;
@@ -2208,7 +2738,9 @@
       parent.style.setProperty('flex-wrap', 'wrap', 'important');
     }
 
-    favBtn.insertAdjacentElement('afterend', addBtn);
+    // Taruh setelah tombol terakhir di baris tombol modal
+    const lastSibling = parent ? Array.from(parent.children).filter(isVisible).pop() : favBtn;
+    (lastSibling || favBtn).insertAdjacentElement('afterend', addBtn);
   }
 
   // Close Popover on click outside (only in popup mode)
@@ -2235,30 +2767,76 @@
     }
   });
 
+  // Tutup popup paling atas (crop > detail > dashboard > panel stiker). true bila ada yang ditutup.
+  function closeTopOverlay() {
+    const cropOverlay = document.getElementById('druppy-crop-overlay');
+    if (cropOverlay && cropOverlay.classList.contains('show')) {
+      cropOverlay.classList.remove('show');
+      return true;
+    }
+    const detailOverlay = document.getElementById('druppy-detail-overlay');
+    if (detailOverlay && detailOverlay.classList.contains('show')) {
+      detailOverlay.classList.remove('show');
+      return true;
+    }
+    if (isDashboardOpen) { closeDashboard(); return true; }
+    if (isPanelOpen) { closePanel(); return true; }
+    return false;
+  }
+
+  function isAnyOverlayOpen() {
+    return isPanelOpen || isDashboardOpen ||
+      !!document.querySelector('#druppy-crop-overlay.show, #druppy-detail-overlay.show');
+  }
+
   // Close on Escape key
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const cropOverlay = document.getElementById('druppy-crop-overlay');
-      if (cropOverlay && cropOverlay.classList.contains('show')) {
-        cropOverlay.classList.remove('show');
-        return;
+    if (e.key === 'Escape') closeTopOverlay();
+  });
+
+  // --- GESTUR BACK (swipe/tombol back) MENUTUP POPUP ---
+  // Selama ada popup Reextended terbuka, satu entri riwayat ditambahkan. Back/swipe memakai
+  // entri itu untuk menutup popup paling atas, bukan meninggalkan halaman WhatsApp.
+  let hasBackEntry = false;
+  let ignoreNextPop = false;
+
+  function syncBackState() {
+    const open = isAnyOverlayOpen();
+    if (open && !hasBackEntry) {
+      history.pushState({ druppyOverlay: true }, '');
+      hasBackEntry = true;
+    } else if (!open && hasBackEntry) {
+      // Popup ditutup lewat tombol/klik luar: buang entri riwayat milik kita
+      hasBackEntry = false;
+      if (history.state && history.state.druppyOverlay) {
+        ignoreNextPop = true;
+        history.back();
       }
-      const detailOverlay = document.getElementById('druppy-detail-overlay');
-      if (detailOverlay && detailOverlay.classList.contains('show')) {
-        detailOverlay.classList.remove('show');
-        return;
-      }
-      if (isDashboardOpen) closeDashboard();
-      if (isPanelOpen) closePanel();
     }
+  }
+
+  window.addEventListener('popstate', () => {
+    if (ignoreNextPop) { ignoreNextPop = false; return; }
+    if (!hasBackEntry) return;
+    hasBackEntry = false;
+    closeTopOverlay();
+    // Masih ada popup lain terbuka: siapkan entri baru untuk back berikutnya
+    syncBackState();
   });
 
   // --- CONTINUOUS DOM OBSERVER FOR WHATSAPP WEB ---
   async function init() {
+    applyColorTheme();
     await loadPacksFromStorage();
+    applyColorTheme();
+    // Ikuti perubahan tema/mode WhatsApp Web (class di <html>/<body>)
+    const themeObserver = new MutationObserver(applyColorTheme);
+    themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     // Check periodically for DOM elements (Chat footer, Left Rail, Context Menu, Native Sticker Modal)
     setInterval(() => {
+      syncBackState();
       injectChatFooterButton();
       injectLeftRailButton();
       checkAndInjectContextMenu();
@@ -2273,6 +2851,22 @@
     observer.observe(document.body, { childList: true, subtree: true });
 
     console.log('[WhatsappReextended] UI watchers, Titik 3, and Native Sticker Dialog listeners active!');
+
+    // Klik ikon ekstensi di toolbar Chrome -> buka Dashboard (lihat background.js)
+    if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
+      chrome.runtime.onMessage.addListener((msg) => {
+        if (msg && msg.type === 'DRUPPY_OPEN_DASHBOARD') openDashboard();
+      });
+    }
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get('druppy_open_dashboard_at', (res) => {
+        const at = res && res.druppy_open_dashboard_at;
+        if (at && Date.now() - at < 120000) {
+          chrome.storage.local.remove('druppy_open_dashboard_at');
+          openDashboard();
+        }
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
